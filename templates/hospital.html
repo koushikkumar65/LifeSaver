@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Hospital Information | LifeSaver{% endblock %}
+{% block content %}
+<section class="page-section">
+  <p class="eyebrow">PARTICIPATING FACILITY</p>
+  <h1>{{ hospital.name }}</h1>
+  <p>{{ hospital.address }}</p>
+  <p class="muted">This facility is included in the LifeSaver student prototype. Contact details and participation should be verified before real-world use.</p>
+  <h2>Reported blood availability</h2>
+  <div class="results-grid">
+    {% for row in stock %}
+      <article class="hospital-card compact">
+        <span class="blood-pill">{{ row.blood_group }}</span>
+        <div class="stock-line"><strong>{{ row.units }}</strong> reported unit(s)</div>
+        <p class="updated">Updated: {{ row.updated_at }}</p>
+      </article>
+    {% endfor %}
+  </div>
+  <a class="back-link" href="{{ url_for('home') }}">← Back to home</a>
+</section>
+{% endblock %}

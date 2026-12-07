@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Hospital Dashboard | LifeSaver{% endblock %}
+{% block content %}
+<section class="page-section">
+  <div class="dashboard-heading">
+    <div>
+      <p class="eyebrow">HOSPITAL STAFF PORTAL</p>
+      <h1>{{ hospital_name }}</h1>
+      <p>Manage the blood stock reported by your facility.</p>
+    </div>
+    <a class="secondary-btn" href="{{ url_for('staff_logout') }}">Logout</a>
+  </div>
+
+  <div class="notice warning">
+    Update quantities only after checking your hospital's current records. Public search shows these staff-entered values.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Blood group</th><th>Reported units</th><th>Last update</th><th>Update stock</th></tr></thead>
+      <tbody>
+      {% for row in stock %}
+        <tr>
+          <td><span class="blood-pill">{{ row.blood_group }}</span></td>
+          <td><strong>{{ row.units }}</strong></td>
+          <td class="updated">{{ row.updated_at }}</td>
+          <td>
+            <form class="inline-update" method="post" action="{{ url_for('update_stock', stock_id=row.id) }}">
+              <input aria-label="Units for {{ row.blood_group }}" type="number" name="units" min="0" max="10000" value="{{ row.units }}" required>
+              <button class="small-btn" type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="field-note">Changes are saved to the LifeSaver database and appear on public search immediately after refresh.</p>
+</section>
+{% endblock %}

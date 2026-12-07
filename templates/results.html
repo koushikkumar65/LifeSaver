@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Blood Search Results | LifeSaver{% endblock %}
+{% block content %}
+<section class="page-section">
+  <div class="page-heading">
+    <p class="eyebrow">SEARCH RESULTS</p>
+    <h1>{{ blood_group }} blood availability</h1>
+    <p>Requested: {{ quantity }} unit(s) · Starting area: {{ location }}</p>
+  </div>
+
+  {% if results %}
+    <p class="notice">Facilities are ordered by approximate straight-line distance. Call the facility to confirm current stock.</p>
+    <div class="results-grid">
+      {% for item in results %}
+        <article class="hospital-card">
+          <div class="card-top">
+            <span class="blood-pill">{{ item.blood_group }}</span>
+            <span class="distance">{{ item.distance }} km approx.</span>
+          </div>
+          <h2>{{ item.name }}</h2>
+          <p class="muted">{{ item.address }}</p>
+          <p class="hospital-phone">
+            <strong>Contact:</strong> {{ item.phone }}
+          </p>
+          <div class="stock-line"><strong>{{ item.units }}</strong> reported unit(s) available</div>
+          <p class="updated">Last website update: {{ item.updated_at }}</p>
+          <a class="secondary-btn" href="{{ item.maps_url }}" target="_blank" rel="noopener">Directions on Google Maps ↗</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>No matching stock found</h2>
+      <p>No facility currently reports at least {{ quantity }} unit(s) of {{ blood_group }} in the database for this search.</p>
+      <p>Try a smaller quantity or another area. This project uses staff-entered demo data.</p>
+    </div>
+  {% endif %}
+  <a class="back-link" href="{{ url_for('home') }}">← Back to search</a>
+</section>
+{% endblock %}

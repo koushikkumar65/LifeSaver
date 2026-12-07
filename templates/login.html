@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Staff Login | LifeSaver{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <form class="auth-card" method="post" action="{{ url_for('staff_login') }}">
+    <p class="eyebrow">PARTNER PORTAL</p>
+    <h1>Hospital Staff Login</h1>
+    <p class="muted">Select your hospital, then enter its assigned demo credentials.</p>
+    {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+
+    <label for="hospital_id">Hospital</label>
+    <select id="hospital_id" name="hospital_id" required>
+      <option value="">Select hospital</option>
+      {% for hospital in hospitals %}
+        <option value="{{ hospital.id }}" {% if selected_hospital|string == hospital.id|string %}selected{% endif %}>
+          {{ hospital.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="username">Login ID</label>
+    <input id="username" name="username" autocomplete="username" placeholder="Example: admin1" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+
+    <button class="primary-btn" type="submit">Login to Dashboard</button>
+    <p class="field-note">For the classroom demo: account 1 is admin1/admin1, account 2 is admin2/admin2, and so on through admin10/admin10.</p>
+  </form>
+</section>
+{% endblock %}

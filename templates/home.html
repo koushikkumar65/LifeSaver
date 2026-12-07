@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}LifeSaver | Find Blood, Save Lives{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">HEALTHCARE · TECHNOLOGY · HUMANITY</p>
+  <h1>Find Blood.<br>Save Lives.</h1>
+  <p class="hero-subtitle">Search reported blood availability at participating hospitals and blood banks.</p>
+
+  <form class="search-card" action="{{ url_for('search') }}" method="post">
+    <h2>Search Blood Availability</h2>
+    <label for="blood_group">Blood Group</label>
+    <select id="blood_group" name="blood_group" required>
+      {% for group in blood_groups %}
+        <option value="{{ group }}">{{ group }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="quantity">Required Quantity (units)</label>
+    <input id="quantity" name="quantity" type="number" min="1" max="10000" value="1" required>
+
+    <label for="location">Your location / area</label>
+    <select id="location" name="location" required>
+      <option value="L.R. Tiwari College / Mira Road">Near L.R. Tiwari College (default)</option>
+      {% for area in areas %}
+        {% if area != "L.R. Tiwari College / Mira Road" %}
+          <option value="{{ area }}">{{ area }}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+    <p class="field-note">Choose your area. Results are sorted by approximate distance from that area.</p>
+    <button class="primary-btn" type="submit">Find Blood</button>
+  </form>
+</section>
+
+<section class="how-section">
+  <h2>How LifeSaver Works</h2>
+  <div class="steps">
+    <article><h3>Search</h3><p>Select blood group, quantity and location.</p></article>
+    <article><h3>Discover</h3><p>View nearby participating facilities and reported stock.</p></article>
+    <article><h3>Connect</h3><p>Contact the facility to confirm availability before travelling.</p></article>
+  </div>
+</section>
+{% endblock %}
